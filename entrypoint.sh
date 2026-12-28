@@ -147,7 +147,7 @@ validate_env_config() {
   if [ "$DRIVER_USER" != root ]; then
     id -u "$DRIVER_USER" >/dev/null 2>&1 \
       || die "DRIVER_USER '${DRIVER_USER}' does not exist in this image"
-    if ! id -nG "$DRIVER_USER" | tr ' ' '\n' | grep -qx nut; then
+    if [[ " $(id -nG "$DRIVER_USER") " != *" nut "* ]]; then
       warn "DRIVER_USER '${DRIVER_USER}' is not in group 'nut'; ${STATE_DIR} may not be writable by the driver"
     fi
   fi
